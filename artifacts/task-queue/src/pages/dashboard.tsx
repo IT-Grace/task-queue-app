@@ -22,6 +22,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Search, Plus, ArrowUpDown, Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 import { TaskCard } from "@/components/task-card";
 import { TaskFormDialog } from "@/components/task-form-dialog";
