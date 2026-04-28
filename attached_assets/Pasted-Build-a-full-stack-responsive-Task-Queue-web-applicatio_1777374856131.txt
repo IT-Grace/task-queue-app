@@ -1,0 +1,260 @@
+Build a full-stack responsive Task Queue web application.
+
+Tech stack:
+- Frontend: React + TypeScript
+- Backend: Node.js + Express + TypeScript
+- Database: PostgreSQL
+- ORM: Prisma
+- Styling: Tailwind CSS
+- Authentication: simple admin login using JWT
+- App must be responsive for desktop, tablet, and mobile.
+
+Application name:
+Task Queue
+
+Core idea:
+This is a task management queue app where tasks are grouped by urgency, priority, completion, and archive status. Each task is time-bound and automatically moves between sections based on its due date, completion status, and priority level.
+
+Main UI layout:
+Create a clean dashboard layout.
+
+Top navigation:
+- Left: Task Queue logo/text
+- Right: Admin profile/menu
+- Primary button: “Add New”
+
+Main tabs/sections:
+1. All
+2. Priority - Red
+3. Urgent - Amber
+4. Ready - Green
+5. Open - No colour
+6. Archived
+7. Completed
+
+Each section should be colour-coded:
+- Priority: red
+- Urgent: amber/orange
+- Ready: green
+- Open: neutral/grey
+- Archived: muted grey
+- Completed: blue or green with completed styling
+
+Task card/list item:
+Each task should display:
+- Title
+- Description
+- Status
+- Priority category
+- Due date and time
+- Created date
+- Updated date
+- Time remaining or overdue label
+- Colour indicator
+- Dropdown action button
+
+Dropdown actions per task:
+- Add time
+- Mark as done
+- Edit
+- Archive
+- Delete
+
+Task rules:
+- Every task must have a due date and time.
+- If a task is marked done, move it to Completed.
+- If a task passes its due date and is not done, automatically move it to Archived.
+- Tasks should be categorised based on urgency and priority:
+  - Priority / Red: high priority tasks or tasks due very soon.
+  - Urgent / Amber: tasks due soon.
+  - Ready / Green: tasks that are active and ready to work on.
+  - Open / No colour: tasks without urgency but still active.
+- Allow the user to manually set priority level when creating or editing a task.
+- The system should also calculate the display category based on priority level and due date.
+
+Suggested category logic:
+- Completed: task status is DONE.
+- Archived: task status is ARCHIVED or due date is in the past and task is not DONE.
+- Priority: priority is HIGH or due within 2 hours.
+- Urgent: due within 24 hours.
+- Ready: due within 7 days.
+- Open: due later than 7 days.
+
+Database:
+Use PostgreSQL with Prisma.
+
+Create a Task model with:
+- id
+- title
+- description
+- status: OPEN, READY, URGENT, PRIORITY, COMPLETED, ARCHIVED
+- priority: LOW, MEDIUM, HIGH
+- dueDate
+- completedAt
+- archivedAt
+- createdAt
+- updatedAt
+
+Create a User/Admin model with:
+- id
+- name
+- email
+- passwordHash
+- role
+- createdAt
+- updatedAt
+
+Backend requirements:
+Create a REST API with Express and TypeScript.
+
+API endpoints:
+Auth:
+- POST /api/auth/register
+- POST /api/auth/login
+- GET /api/auth/me
+
+Tasks:
+- GET /api/tasks
+- GET /api/tasks?status=
+- GET /api/tasks/:id
+- POST /api/tasks
+- PUT /api/tasks/:id
+- PATCH /api/tasks/:id/done
+- PATCH /api/tasks/:id/archive
+- PATCH /api/tasks/:id/add-time
+- DELETE /api/tasks/:id
+
+Dashboard:
+- GET /api/dashboard/summary
+
+Dashboard summary should return:
+- total tasks
+- priority count
+- urgent count
+- ready count
+- open count
+- archived count
+- completed count
+- overdue count
+- due today count
+
+Automation:
+- Add a scheduled backend job using node-cron.
+- The cron job should run regularly and archive overdue tasks that are not completed.
+- Add another scheduled daily check that identifies tasks due today.
+- Implement the notification structure in the backend even if actual email/push sending is mocked initially.
+- Create a Notification model if useful:
+  - id
+  - taskId
+  - message
+  - type
+  - isRead
+  - createdAt
+
+Frontend requirements:
+Create a responsive React TypeScript frontend.
+
+Pages:
+1. Login page
+2. Register page
+3. Dashboard page
+4. Task detail modal or page
+5. Add/edit task modal
+
+Dashboard features:
+- Top nav with Task Queue logo, Admin area, and Add New button.
+- Tabs for All, Priority, Urgent, Ready, Open, Archived, Completed.
+- Task list/cards filtered by selected tab.
+- Summary cards showing task counts.
+- Dropdown menu on each task card with:
+  - Add time
+  - Mark as done
+  - Edit
+  - Archive
+  - Delete
+- Search tasks by title/description.
+- Filter by priority.
+- Sort by due date, newest, oldest, priority.
+- Show visual labels:
+  - Due today
+  - Overdue
+  - Due soon
+  - Completed
+  - Archived
+
+Add New Task form:
+Fields:
+- Title
+- Description
+- Priority: Low, Medium, High
+- Due date
+- Due time
+
+Edit Task form:
+Same as Add New Task form.
+
+Add Time modal:
+- Allow admin to extend due date/time by:
+  - 1 hour
+  - 3 hours
+  - 1 day
+  - custom date/time
+
+UX requirements:
+- Clean modern UI.
+- Mobile-first responsive design.
+- Use cards on mobile and table/list layout on desktop.
+- Use clear colour indicators matching the task sections.
+- Empty state when no tasks exist.
+- Loading states.
+- Error messages.
+- Confirmation prompt before deleting a task.
+- Toast notifications for successful actions.
+
+Security/backend quality:
+- Passwords must be hashed with bcrypt.
+- JWT authentication middleware.
+- Validate request bodies using Zod.
+- Use environment variables for database URL and JWT secret.
+- Add proper error handling middleware.
+- Use clean folder structure.
+
+Recommended backend folder structure:
+src/
+  server.ts
+  app.ts
+  config/
+  routes/
+  controllers/
+  services/
+  middleware/
+  validators/
+  prisma/
+  jobs/
+  utils/
+
+Recommended frontend folder structure:
+src/
+  main.tsx
+  App.tsx
+  api/
+  components/
+  pages/
+  hooks/
+  context/
+  types/
+  utils/
+
+Deliverables:
+- Fully working Replit project.
+- Backend and frontend should run together.
+- Include setup instructions in README.
+- Include Prisma schema and migration.
+- Include seed script that creates one admin user and sample tasks.
+- Include .env.example.
+- Make sure the app can be tested immediately after setup.
+
+Important:
+Build the complete application, not just a prototype.
+Use clean, maintainable TypeScript code.
+Make sure all CRUD features work end-to-end with PostgreSQL.
